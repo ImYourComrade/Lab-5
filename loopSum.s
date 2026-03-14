@@ -1,4 +1,4 @@
-.data
+.section .data
 Numbers:
     .long 1
     .long 15
@@ -13,28 +13,30 @@ Numbers:
 Array_length:
     .long 10
 
+.section .text
+.globl  intalize
+
 main:
 intalize:
 	pushq	%rbp
 	movq	%rsp, %rbp
 	subq	$16, %rsp
-	movl	$0, -4(%rbp)
-    movq $Numbers, %rsi
-    movl (%rsi), %eax
 
-	jmp	condition
+    movq    $Numbers, %rsi
+	movl	$0, %ecx
+    movl    $0, %eax
+
+	jmp     condition
+
+loop_code:
+    addl    (%rsi, %rcx, 4), %eax
 
 increment:
-	addl	$1, -4(%rbp)
+	addl	$1, %ecx
+
 condition:
-	cmpl	$Array_length, -4(%rbp)
-    jge end
-
-    movl (%rsi, %rcx, 4), %ebx
-    cmpl %eax, %ebx
-	jle	.increment
-
-    movl %ebx, $ebx
+	cmpl	Array_length, %ecx
+    jl      loop_code
 
 end:
     leave
